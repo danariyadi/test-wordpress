@@ -90,7 +90,37 @@ function fc_render_pelatihan_meta_box( $post ) {
     $jadwal_tgl      = get_post_meta( $post->ID, '_fc_jadwal_tanggal', true );
     $jadwal_tmpt     = get_post_meta( $post->ID, '_fc_jadwal_tempat', true );
     $jadwal_kota     = get_post_meta( $post->ID, '_fc_jadwal_kota', true );
+    $modul_dasar     = get_post_meta( $post->ID, '_fc_modul_dasar', true );
+    $modul_inti      = get_post_meta( $post->ID, '_fc_modul_inti', true );
+    $modul_penunjang = get_post_meta( $post->ID, '_fc_modul_penunjang', true );
+    $persyaratan_txt = get_post_meta( $post->ID, '_fc_persyaratan', true );
+    $fasilitas_txt   = get_post_meta( $post->ID, '_fc_fasilitas', true );
+    $method_txt      = get_post_meta( $post->ID, '_fc_training_method', true );
     ?>
+    <tr>
+            <th><label for="fc_modul_dasar"><?php esc_html_e( 'Modul: Kelompok Dasar (1 poin/baris)', 'test-wordpress' ); ?></label></th>
+            <td><textarea id="fc_modul_dasar" name="fc_modul_dasar" rows="3" class="large-text" placeholder="Contoh:&#10;Peraturan Perundang-Undangan K3 (2JP)"><?php echo esc_textarea( $modul_dasar ); ?></textarea></td>
+        </tr>
+        <tr>
+            <th><label for="fc_modul_inti"><?php esc_html_e( 'Modul: Kelompok Inti (1 poin/baris)', 'test-wordpress' ); ?></label></th>
+            <td><textarea id="fc_modul_inti" name="fc_modul_inti" rows="5" class="large-text" placeholder="Tulis 1 modul per baris (tekan Enter untuk poin baru)"><?php echo esc_textarea( $modul_inti ); ?></textarea></td>
+        </tr>
+        <tr>
+            <th><label for="fc_modul_penunjang"><?php esc_html_e( 'Modul: Kelompok Penunjang (1 poin/baris)', 'test-wordpress' ); ?></label></th>
+            <td><textarea id="fc_modul_penunjang" name="fc_modul_penunjang" rows="3" class="large-text" placeholder="Tulis 1 modul per baris"><?php echo esc_textarea( $modul_penunjang ); ?></textarea></td>
+        </tr>
+        <tr>
+            <th><label for="fc_persyaratan"><?php esc_html_e( 'Persyaratan Peserta (1 poin/baris)', 'test-wordpress' ); ?></label></th>
+            <td><textarea id="fc_persyaratan" name="fc_persyaratan" rows="4" class="large-text" placeholder="Berbadan sehat&#10;Berkelakuan baik"><?php echo esc_textarea( $persyaratan_txt ); ?></textarea></td>
+        </tr>
+        <tr>
+            <th><label for="fc_fasilitas"><?php esc_html_e( 'Fasilitas (1 poin/baris)', 'test-wordpress' ); ?></label></th>
+            <td><textarea id="fc_fasilitas" name="fc_fasilitas" rows="4" class="large-text" placeholder="Training Kit&#10;Handout&#10;Sertifikat"><?php echo esc_textarea( $fasilitas_txt ); ?></textarea></td>
+        </tr>
+        <tr>
+            <th><label for="fc_training_method"><?php esc_html_e( 'Training Method (1 poin/baris)', 'test-wordpress' ); ?></label></th>
+            <td><textarea id="fc_training_method" name="fc_training_method" rows="4" class="large-text" placeholder="Pre Test&#10;Presentation&#10;Case Study"><?php echo esc_textarea( $method_txt ); ?></textarea></td>
+        </tr>
     <table class="form-table">
         <tr>
             <th><label for="fc_metode"><?php esc_html_e( 'Metode Pelatihan', 'test-wordpress' ); ?></label></th>
@@ -156,6 +186,20 @@ function fc_save_pelatihan_meta( $post_id ) {
     foreach ( $fields as $input_name => $meta_key ) {
         if ( isset( $_POST[ $input_name ] ) ) {
             update_post_meta( $post_id, $meta_key, sanitize_text_field( wp_unslash( $_POST[ $input_name ] ) ) );
+        }
+    }
+    $textarea_fields = array(
+        'fc_modul_dasar'     => '_fc_modul_dasar',
+        'fc_modul_inti'      => '_fc_modul_inti',
+        'fc_modul_penunjang' => '_fc_modul_penunjang',
+        'fc_persyaratan'     => '_fc_persyaratan',
+        'fc_fasilitas'       => '_fc_fasilitas',
+        'fc_training_method' => '_fc_training_method',
+    );
+
+    foreach ( $textarea_fields as $input_name => $meta_key ) {
+        if ( isset( $_POST[ $input_name ] ) ) {
+            update_post_meta( $post_id, $meta_key, sanitize_textarea_field( wp_unslash( $_POST[ $input_name ] ) ) );
         }
     }
 }

@@ -24,55 +24,65 @@ while ( have_posts() ) :
     $jadwal_kota = get_post_meta( $post_id, '_fc_jadwal_kota', true ) ?: 'Yogyakarta';
 
     // Data default kurikulum sesuai Design1.2.png jika meta belum diisi.
+    // Helper mengubah teks per baris dari WP Admin menjadi array list.
+    $parse_lines = function( $meta_key, $default_items ) use ( $post_id ) {
+        $raw = trim( (string) get_post_meta( $post_id, $meta_key, true ) );
+        if ( '' === $raw ) {
+            return $default_items;
+        }
+        $lines = array_filter( array_map( 'trim', explode( "\n", $raw ) ) );
+        return ! empty( $lines ) ? $lines : $default_items;
+    };
+
     $modul_kelompok = array(
         array(
             'judul' => 'Kelompok Dasar',
-            'items' => array(
+            'items' => $parse_lines( '_fc_modul_dasar', array(
                 'Peraturan Perundang-Undangan K3 dalam Pekerjaan Pada Ketinggian (2JP)',
-            ),
+            ) ),
         ),
         array(
             'judul' => 'Kelompok Inti & Praktek',
-            'items' => array(
+            'items' => $parse_lines( '_fc_modul_inti', array(
                 'Karakteristik Lantai Kerja Tetap dan Lantai Kerja Sementara (1JP)',
                 'Alat Pencegah dan Penahan Jatuh Kolektif serta Alat Pembatas Gerak (1JP)',
                 'Prinsip Penerapan Faktor Jatuh (1JP)',
                 'Teori dan Praktek Bergerak Horizontal atau Vertikal Menggunakan Struktur Bangunan (4JP)',
                 'Teori dan Praktek Teknik Bekerja Aman pada Struktur Bangunan dan Bekerja dengan Posisi Miring dan Struktur Miring (1JP)',
                 'Teori dan Praktek Teknik Menaikkan dan Menurunkan Barang dengan Sistem Katrol (1JP)',
-            ),
+            ) ),
         ),
         array(
             'judul' => 'Kelompok Penunjang',
-            'items' => array(
+            'items' => $parse_lines( '_fc_modul_penunjang', array(
                 'Teori dan Praktek Upaya Penyelamatan dalam Keadaan Darurat (2JP)',
-            ),
+            ) ),
         ),
     );
 
-    $persyaratan = array(
+    $persyaratan = $parse_lines( '_fc_persyaratan', array(
         'Berpendidikan sekurang-kurangnya berpendidikan SD',
         'Berbadan sehat',
         'Berkelakuan baik',
         'Bekerja penuh di instansi yang bersangkutan',
-    );
+    ) );
 
-    $fasilitas = array(
+    $fasilitas = $parse_lines( '_fc_fasilitas', array(
         'Training Kit',
         'Handout',
         'Sertifikat',
         '1x Makan Siang & 2x Coffee Break',
         'Souvenir',
-    );
+    ) );
 
-    $metode_list = array(
+    $metode_list = $parse_lines( '_fc_training_method', array(
         'Pre Test',
         'Presentation',
         'Discussion',
         'Case Study',
         'Post Test',
         'Evaluation',
-    );
+    ) );
     ?>
 
     <main id="primary" class="site-main detail-page">
@@ -177,7 +187,7 @@ while ( have_posts() ) :
                                         <ul class="check-list">
                                             <?php foreach ( $kelompok['items'] as $item ) : ?>
                                                 <li>
-                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path d="m9 12 2 2 4-4"/></svg>
                                                     <span><?php echo esc_html( $item ); ?></span>
                                                 </li>
                                             <?php endforeach; ?>
@@ -194,7 +204,7 @@ while ( have_posts() ) :
                             <ul class="check-list">
                                 <?php foreach ( $persyaratan as $req ) : ?>
                                     <li>
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path d="m9 12 2 2 4-4"/></svg>
                                         <span><?php echo esc_html( $req ); ?></span>
                                     </li>
                                 <?php endforeach; ?>
@@ -208,7 +218,7 @@ while ( have_posts() ) :
                             <ul class="check-list">
                                 <?php foreach ( $fasilitas as $fas ) : ?>
                                     <li>
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path d="m9 12 2 2 4-4"/></svg>
                                         <span><?php echo esc_html( $fas ); ?></span>
                                     </li>
                                 <?php endforeach; ?>
@@ -222,7 +232,7 @@ while ( have_posts() ) :
                             <ul class="check-list">
                                 <?php foreach ( $metode_list as $m ) : ?>
                                     <li>
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path d="m9 12 2 2 4-4"/></svg>
                                         <span><?php echo esc_html( $m ); ?></span>
                                     </li>
                                 <?php endforeach; ?>

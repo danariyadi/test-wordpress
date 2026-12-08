@@ -81,9 +81,6 @@ $hero_bg_style   = $final_hero_url ? 'background-image: url(' . esc_url( $final_
                     <button type="submit" class="btn btn-primary btn-pill catalog-search-btn">
                         <?php esc_html_e( 'Cari Pelatihan', 'test-wordpress' ); ?>
                     </button>
-                    <button type="button" class="catalog-reset-btn">
-                        <?php esc_html_e( 'Reset Filter', 'test-wordpress' ); ?>
-                    </button>
                 </div>
 
                 <div class="catalog-dropdowns-row">

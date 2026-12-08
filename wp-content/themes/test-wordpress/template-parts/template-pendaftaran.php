@@ -85,7 +85,10 @@ get_header();
 
                         <div class="multistep-actions multistep-actions--end">
                             <button type="button" class="btn btn-primary btn-pill btn-next-step" data-next="2">
-                                <?php esc_html_e( 'Selanjutnya', 'test-wordpress' ); ?> &rsaquo;
+                                <?php esc_html_e( 'Selanjutnya', 'test-wordpress' ); ?>
+                                <svg class="btn-next-step__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
                             </button>
                         </div>
                     </div>
@@ -119,7 +122,10 @@ get_header();
                                 &lsaquo; <?php esc_html_e( 'Kembali', 'test-wordpress' ); ?>
                             </button>
                             <button type="button" class="btn btn-primary btn-pill btn-next-step" data-next="3">
-                                <?php esc_html_e( 'Selanjutnya', 'test-wordpress' ); ?> &rsaquo;
+                                <?php esc_html_e( 'Selanjutnya', 'test-wordpress' ); ?>
+                                <svg class="btn-next-step__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
                             </button>
                         </div>
                     </div>

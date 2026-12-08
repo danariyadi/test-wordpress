@@ -99,6 +99,8 @@ $header_class          = $is_transparent_header ? 'site-header site-header--tran
     </div>
 </header>
 
+<?php get_template_part( 'template-parts/modal-notifikasi' ); ?>
+
 <!-- Mobile Navigation Drawer -->
 <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
     <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>

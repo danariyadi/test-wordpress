@@ -79,7 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (catalogFilterForm) {
         const catalogSubmitButton = catalogFilterForm.querySelector('.catalog-search-btn');
-        const catalogResetButton = catalogFilterForm.querySelector('.catalog-reset-btn');
         const catalogFilterStatus = catalogFilterForm.querySelector('.catalog-filter-status');
         const catalogLoadingModal = document.getElementById('catalog-loading-modal');
         const catalogLoadingDialog = catalogLoadingModal
@@ -114,7 +113,6 @@ document.addEventListener('DOMContentLoaded', () => {
             catalogRequestPending = true;
             catalogFilterForm.setAttribute('aria-busy', 'true');
             if (catalogSubmitButton) catalogSubmitButton.disabled = true;
-            if (catalogResetButton) catalogResetButton.disabled = true;
             if (catalogFilterStatus) catalogFilterStatus.hidden = true;
             toggleCatalogLoading(true);
 
@@ -160,7 +158,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 catalogRequestPending = false;
                 catalogFilterForm.removeAttribute('aria-busy');
                 if (catalogSubmitButton) catalogSubmitButton.disabled = false;
-                if (catalogResetButton) catalogResetButton.disabled = false;
                 toggleCatalogLoading(false);
             }
         };
@@ -171,19 +168,6 @@ document.addEventListener('DOMContentLoaded', () => {
             url.search = new URLSearchParams(new FormData(catalogFilterForm)).toString();
             loadCatalogResults(url, true);
         });
-
-        if (catalogResetButton) {
-            catalogResetButton.addEventListener('click', () => {
-                catalogFilterForm.querySelectorAll('input[name="q"]').forEach((input) => {
-                    input.value = '';
-                });
-                catalogFilterForm.querySelectorAll('select').forEach((select) => {
-                    select.selectedIndex = 0;
-                });
-                if (catalogSearchClear) catalogSearchClear.hidden = true;
-                catalogFilterForm.requestSubmit();
-            });
-        }
 
         window.addEventListener('popstate', () => {
             const query = new URLSearchParams(window.location.search);
@@ -225,4 +209,22 @@ document.addEventListener('DOMContentLoaded', () => {
             link.classList.add('is-active');
         });
     });
+    // 6. Scroll Reveal Observer
+    const revealItems = document.querySelectorAll('.reveal-on-scroll');
+    if ('IntersectionObserver' in window && revealItems.length > 0) {
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+        revealItems.forEach((el) => observer.observe(el));
+    } else {
+        revealItems.forEach((el) => el.classList.add('is-revealed'));
+    }
 });

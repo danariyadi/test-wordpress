@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Keamanan: mencegah akses langsung ke file PHP melalui URL.
 }
 
-define( 'THEME_VERSION', '1.0.9' );
+define( 'THEME_VERSION', '1.0.15' );
 define( 'THEME_DIR', get_template_directory() );
 define( 'THEME_URI', get_template_directory_uri() );
 
@@ -54,7 +54,7 @@ add_action( 'after_setup_theme', 'test_wordpress_setup' );
  * 2. Memuat CSS, Google Fonts, dan JavaScript secara aman.
  */
 function test_wordpress_enqueue_assets() {
-    // Memuat Google Font: Plus Jakarta Sans (paling mendekati desain PNG).
+    // Memuat Google Font Plus Jakarta Sans sesuai referensi desain.
     wp_enqueue_style(
         'test-wordpress-fonts',
         'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
@@ -93,6 +93,15 @@ function test_wordpress_enqueue_assets() {
         wp_enqueue_script(
             'test-wordpress-main-js',
             THEME_URI . '/assets/js/main.js',
+            array(),
+            THEME_VERSION,
+            true
+        );
+    }
+    if ( file_exists( THEME_DIR . '/assets/js/form-validation.js' ) ) {
+        wp_enqueue_script(
+            'test-wordpress-form-js',
+            THEME_URI . '/assets/js/form-validation.js',
             array(),
             THEME_VERSION,
             true
@@ -172,3 +181,5 @@ function fc_customize_register( $wp_customize ) {
     }
 }
 add_action( 'customize_register', 'fc_customize_register' );
+
+require_once THEME_DIR . '/inc/form-handler.php';
