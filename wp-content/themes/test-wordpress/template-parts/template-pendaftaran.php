@@ -119,10 +119,13 @@ get_header();
 
                         <div class="multistep-actions">
                             <button type="button" class="btn btn-outline btn-pill btn-prev-step" data-prev="1">
-                                &lsaquo; <?php esc_html_e( 'Kembali', 'test-wordpress' ); ?>
+                                <svg class="btn-prev-step__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+                                <span><?php esc_html_e( 'Kembali', 'test-wordpress' ); ?></span>
                             </button>
                             <button type="button" class="btn btn-primary btn-pill btn-next-step" data-next="3">
-                                <?php esc_html_e( 'Selanjutnya', 'test-wordpress' ); ?>
+                                <span><?php esc_html_e( 'Selanjutnya', 'test-wordpress' ); ?></span>
                                 <svg class="btn-next-step__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                                     <path d="m9 18 6-6-6-6"/>
                                 </svg>
@@ -157,7 +160,10 @@ get_header();
 
                         <div class="multistep-actions">
                             <button type="button" class="btn btn-outline btn-pill btn-prev-step" data-prev="2">
-                                &lsaquo; <?php esc_html_e( 'Kembali', 'test-wordpress' ); ?>
+                                <svg class="btn-prev-step__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+                                <span><?php esc_html_e( 'Kembali', 'test-wordpress' ); ?></span>
                             </button>
                             <button type="submit" class="btn btn-primary btn-pill">
                                 <?php esc_html_e( 'Kirim Pendaftaran', 'test-wordpress' ); ?>

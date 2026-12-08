@@ -31,6 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <p class="footer-address">
                     No. 41/B1, Perum Nitikan Jaya Residence Jl. Nitikan Baru, Sorosutan, Kec. Umbulharjo, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55162
                 </p>
+                <hr class="footer-divider">
 
                 <?php
                 $logo_alpk3 = get_theme_mod( 'fc_logo_alpk3' );

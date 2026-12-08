@@ -1,4 +1,26 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const revealObserver = 'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        )
+        : null;
+    const observeRevealItems = (root = document) => {
+        const revealItems = root.querySelectorAll('.reveal-on-scroll:not(.is-revealed)');
+        if (revealObserver) {
+            revealItems.forEach((item) => revealObserver.observe(item));
+        } else {
+            revealItems.forEach((item) => item.classList.add('is-revealed'));
+        }
+    };
+
     // 1. Sticky Header saat scroll
     const header = document.getElementById('masthead');
     const backToTop = document.getElementById('back-to-top');
@@ -24,6 +46,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileDrawer = document.getElementById('mobile-drawer');
     const mobileClose = document.getElementById('mobile-drawer-close');
     const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+    const mobileSubmenuToggle = document.querySelector('.mobile-nav-toggle');
+    const mobileSubmenu = document.getElementById('mobile-training-submenu');
 
     const toggleDrawer = (open) => {
         if (!mobileDrawer || !mobileToggle) return;
@@ -36,6 +60,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mobileToggle) mobileToggle.addEventListener('click', () => toggleDrawer(true));
     if (mobileClose) mobileClose.addEventListener('click', () => toggleDrawer(false));
     if (mobileBackdrop) mobileBackdrop.addEventListener('click', () => toggleDrawer(false));
+    if (mobileSubmenuToggle && mobileSubmenu) {
+        mobileSubmenuToggle.addEventListener('click', () => {
+            const isExpanded = mobileSubmenuToggle.getAttribute('aria-expanded') === 'true';
+            mobileSubmenuToggle.setAttribute('aria-expanded', String(!isExpanded));
+            mobileSubmenu.hidden = isExpanded;
+        });
+    }
 
     // 3. Search Overlay
     const openSearch = document.getElementById('open-search-overlay');
@@ -136,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 let insertionPoint = filterSection;
                 nextSections.forEach((section) => {
                     insertionPoint.insertAdjacentElement('afterend', section);
+                    observeRevealItems(section);
                     insertionPoint = section;
                 });
 
@@ -167,6 +199,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const url = new URL(catalogFilterForm.action, window.location.href);
             url.search = new URLSearchParams(new FormData(catalogFilterForm)).toString();
             loadCatalogResults(url, true);
+        });
+
+        catalogFilterForm.querySelectorAll('select[name]').forEach((select) => {
+            select.addEventListener('change', () => catalogFilterForm.requestSubmit());
         });
 
         window.addEventListener('popstate', () => {
@@ -210,21 +246,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
     // 6. Scroll Reveal Observer
-    const revealItems = document.querySelectorAll('.reveal-on-scroll');
-    if ('IntersectionObserver' in window && revealItems.length > 0) {
-        const observer = new IntersectionObserver(
-            (entries, obs) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-revealed');
-                        obs.unobserve(entry.target);
-                    }
-                });
-            },
-            { threshold: 0.1 }
-        );
-        revealItems.forEach((el) => observer.observe(el));
-    } else {
-        revealItems.forEach((el) => el.classList.add('is-revealed'));
-    }
+    observeRevealItems();
 });

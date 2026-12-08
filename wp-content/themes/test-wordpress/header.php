@@ -106,19 +106,31 @@ $header_class          = $is_transparent_header ? 'site-header site-header--tran
     <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
     <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Menu Mobile', 'test-wordpress' ); ?>">
         <div class="mobile-drawer__header">
-            <span class="brand-text-logo">
-                <span class="brand-text-logo__top">FRESH</span>
-                <span class="brand-text-logo__bottom">Consultant</span>
-            </span>
+            <?php if ( has_custom_logo() ) : ?>
+                <?php the_custom_logo(); ?>
+            <?php else : ?>
+                <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="brand-text-logo" rel="home">
+                    <span class="brand-text-logo__top">FRESH</span>
+                    <span class="brand-text-logo__bottom">Consultant</span>
+                </a>
+            <?php endif; ?>
             <button type="button" class="mobile-drawer__close" id="mobile-drawer-close" aria-label="<?php esc_attr_e( 'Tutup menu', 'test-wordpress' ); ?>">&times;</button>
         </div>
         <nav class="mobile-drawer__nav" aria-label="<?php esc_attr_e( 'Navigasi Mobile', 'test-wordpress' ); ?>">
             <ul class="mobile-nav-list">
                 <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Beranda', 'test-wordpress' ); ?></a></li>
                 <li><a href="<?php echo esc_url( home_url( '/tentang-kami/' ) ); ?>"><?php esc_html_e( 'Tentang Kami', 'test-wordpress' ); ?></a></li>
-                <li><a href="<?php echo esc_url( home_url( '/#sertifikasi' ) ); ?>"><?php esc_html_e( 'Program Sertifikasi', 'test-wordpress' ); ?></a></li>
-                <li><a href="<?php echo esc_url( home_url( '/#non-sertifikasi' ) ); ?>"><?php esc_html_e( 'Program Non Sertifikasi', 'test-wordpress' ); ?></a></li>
-                <li><a href="<?php echo esc_url( home_url( '/pendaftaran-pelatihan/' ) ); ?>"><?php esc_html_e( 'Pendaftaran Pelatihan', 'test-wordpress' ); ?></a></li>
+                <li>
+                    <button type="button" class="mobile-nav-toggle" aria-expanded="false" aria-controls="mobile-training-submenu">
+                        <?php esc_html_e( 'Pelatihan', 'test-wordpress' ); ?>
+                        <svg class="mobile-nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <ul id="mobile-training-submenu" class="mobile-nav-submenu" hidden>
+                        <li><a href="<?php echo esc_url( home_url( '/#sertifikasi' ) ); ?>"><?php esc_html_e( 'Program Sertifikasi', 'test-wordpress' ); ?></a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/#non-sertifikasi' ) ); ?>"><?php esc_html_e( 'Program Non Sertifikasi', 'test-wordpress' ); ?></a></li>
+                        <li><a href="<?php echo esc_url( home_url( '/pendaftaran-pelatihan/' ) ); ?>"><?php esc_html_e( 'Pendaftaran Pelatihan', 'test-wordpress' ); ?></a></li>
+                    </ul>
+                </li>
                 <li><a href="<?php echo esc_url( home_url( '/artikel/' ) ); ?>"><?php esc_html_e( 'Artikel', 'test-wordpress' ); ?></a></li>
                 <li><a href="<?php echo esc_url( home_url( '/aktivitas/' ) ); ?>"><?php esc_html_e( 'Aktivitas', 'test-wordpress' ); ?></a></li>
                 <li><a href="<?php echo esc_url( home_url( '/kontak/' ) ); ?>"><?php esc_html_e( 'Kontak', 'test-wordpress' ); ?></a></li>

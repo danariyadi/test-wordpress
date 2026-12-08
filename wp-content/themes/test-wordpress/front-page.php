@@ -22,7 +22,7 @@ $filter_urutkan = isset( $_GET['urutkan'] ) ? sanitize_text_field( wp_unslash( $
 $filter_kat = in_array( $filter_kat, array( 'k3-safety', 'manajemen' ), true ) ? $filter_kat : '';
 $filter_metode = in_array( $filter_metode, array( 'online', 'offline' ), true ) ? $filter_metode : '';
 $filter_sertifikasi = in_array( $filter_sertifikasi, array( 'sertifikasi', 'non-sertifikasi' ), true ) ? $filter_sertifikasi : '';
-$filter_lokasi = in_array( $filter_lokasi, array( 'yogyakarta', 'kebumen' ), true ) ? $filter_lokasi : '';
+$filter_lokasi = in_array( $filter_lokasi, array( 'yogyakarta', 'jakarta' ), true ) ? $filter_lokasi : '';
 $filter_urutkan = in_array( $filter_urutkan, array( 'terbaru', 'az' ), true ) ? $filter_urutkan : '';
 $has_active_filters = '' !== trim( $search_keyword )
     || '' !== $filter_kat
@@ -208,6 +208,10 @@ $hero_bg_style   = $final_hero_url ? 'background-image: url(' . esc_url( $final_
                         foreach ( $posts_found as $post_item ) {
                             setup_postdata( $post_item );
                             $thumb_url = get_the_post_thumbnail_url( $post_item->ID, 'medium' );
+                            $category_terms = get_the_terms( $post_item->ID, 'kategori_pelatihan' );
+                            $category_names = ! is_wp_error( $category_terms ) && ! empty( $category_terms )
+                                ? wp_list_pluck( $category_terms, 'name' )
+                                : array();
                             get_template_part(
                                 'template-parts/card-pelatihan',
                                 null,
@@ -215,7 +219,7 @@ $hero_bg_style   = $final_hero_url ? 'background-image: url(' . esc_url( $final_
                                     'title'    => get_the_title( $post_item->ID ),
                                     'url'      => get_permalink( $post_item->ID ),
                                     'badge'    => get_post_meta( $post_item->ID, '_fc_metode', true ) ?: 'Online',
-                                    'category' => 'K3 & Safety',
+                                    'category' => ! empty( $category_names ) ? implode( ', ', $category_names ) : __( 'Tanpa kategori', 'test-wordpress' ),
                                     'location' => get_post_meta( $post_item->ID, '_fc_lokasi', true ) ?: 'Yogyakarta',
                                     'date'     => get_post_meta( $post_item->ID, '_fc_tanggal', true ) ?: '12 September 2026',
                                     'image'    => $thumb_url ?: '',
