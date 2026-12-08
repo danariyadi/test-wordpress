@@ -41,8 +41,8 @@ Tanpa AI :
 - membuat struktur folder dan file
 - mengatur pada dashboard admin wordpress
 - mengecek keresponsifan website
-- mencari bug atau error yang terjadi :
 
+- mencari bug atau error yang terjadi (dibawah ini merupakan bug yg ditemukan):
 kekurangan pada pada desain 1.1 :
 - logo masih bentuk tulisan bukan bentuk foto
 - background masih warna polos, belum berupa foto
